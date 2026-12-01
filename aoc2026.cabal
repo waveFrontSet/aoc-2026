@@ -14,7 +14,10 @@ build-type:         Simple
 
 library
     exposed-modules:
-        MyLib
+        Common
+        Day01
+        Parser
+        Solvers
     other-modules:
         Paths_aoc2026
     autogen-modules:
