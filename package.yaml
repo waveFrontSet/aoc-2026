@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=none
+name: aoc2026
+version: 0.1.0
+license: MIT
+license-file: LICENSE
+author: Paul Grillenberger
+maintainer: grillenbergerpaul@gmail.com
+
+language: GHC2024
+default-extensions:
+  - OverloadedStrings
+
+dependencies:
+  - name: base
+    version: "< 5"
+    mixin:
+      - hiding (Prelude)
+  - name: relude
+    mixin:
+      - (Relude as Prelude)
+      - ""
+  - text
+  - containers
+
+library:
+  source-dirs: src
+  ghc-options:
+    - -Wall
+    - -O2
+  dependencies:
+    - megaparsec
+    - mtl
+    - parser-combinators
+    - split
+
+executables:
+  aoc2026:
+    main: Main.hs
+    source-dirs: app
+    ghc-options:
+      - -Wall
+      - -O2
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - aoc2026
+      - optparse-applicative
