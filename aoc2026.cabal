@@ -16,6 +16,7 @@ library
     exposed-modules:
         Common
         Day01
+        Day02
         Parser
         Solvers
     other-modules:
