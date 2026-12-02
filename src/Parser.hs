@@ -1,4 +1,17 @@
-module Parser where
+module Parser (
+  Parser,
+  parse,
+  errorBundlePretty,
+  sc,
+  whitespace,
+  lexeme,
+  symbol,
+  strictSymbol,
+  integer,
+  strictInteger,
+  newline,
+  digitChar,
+) where
 
 import Text.Megaparsec
 import Text.Megaparsec.Char qualified as C

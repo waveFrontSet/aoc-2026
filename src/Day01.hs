@@ -1,9 +1,8 @@
-module Day01 (solve) where
+module Day01 (solution) where
 
 import Data.Map (foldrWithKey, unionWith)
-import Text.Megaparsec (parse)
-import Text.Megaparsec.Error (errorBundlePretty)
 
+import Common
 import Parser
 
 parseInput :: Parser [Int]
@@ -23,10 +22,5 @@ firstPart = product . topMost 3 (Down . snd) . countOccurrences
 secondPart :: [Int] -> Int
 secondPart = product . topMost 3 snd . countOccurrences
 
-solve :: Text -> IO ()
-solve inp = do
-  case parse parseInput "input.txt" inp of
-    Left bundle -> putStr (errorBundlePretty bundle)
-    Right ints -> do
-      print $ firstPart ints
-      print $ secondPart ints
+solution :: Solution [Int] Int Int
+solution = Solution {inputParser = parseInput, parts = (firstPart, secondPart)}
