@@ -17,6 +17,7 @@ library
         Common
         Day01
         Day02
+        Day03
         Parser
         Solvers
     other-modules:
