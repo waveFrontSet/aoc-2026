@@ -46,5 +46,5 @@ secondPart ps = case executeProgram (sortBy compare' ps) wayWithDistance of
   [] -> 0
   ws -> snd $ head (fromList ws)
 
-solution :: Solution Program Int Int
-solution = Solution {inputParser = parseInput, parts = (firstPart, secondPart)}
+solution :: Solution
+solution = Solution parseInput (firstPart, secondPart)

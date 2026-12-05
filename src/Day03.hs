@@ -80,5 +80,5 @@ nRotatedSquaresFor ts@TreeState {size = s} a = sum $ nRotatedSquares ts a <$> [1
 secondPart :: TreeState -> Int
 secondPart ts = foldr ((+) . nRotatedSquaresFor ts) 0 (coors ts)
 
-solution :: Solution TreeState Int Int
-solution = Solution {inputParser = parseInput, parts = (firstPart, secondPart)}
+solution :: Solution
+solution = Solution parseInput (firstPart, secondPart)

@@ -69,9 +69,5 @@ combine bs = listToBarcode $ concatMap colorList bs
 secondPart :: [Barcode] -> Int
 secondPart = instructionLengthFor . combine
 
-solution :: Solution [Barcode] Int Int
-solution =
-  Solution {
-    inputParser = parseInput,
-    parts = (firstPart, secondPart)
-  }
+solution :: Solution
+solution = Solution parseInput (firstPart, secondPart)

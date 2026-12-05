@@ -3,13 +3,11 @@ module Common where
 import Parser (Parser, errorBundlePretty, parse)
 
 type Solver = Text -> IO ()
-data Solution a b c = Solution {
-  inputParser :: Parser a,
-  parts :: (a -> b, a -> c)
-}
+data Solution where
+  Solution :: (Show b, Show c) => Parser a -> (a -> b, a -> c) -> Solution
 
-runSolver :: (Show b, Show c) => Solution a b c -> Solver
-runSolver (Solution {inputParser, parts}) inp = do
+runSolver :: Solution -> Solver
+runSolver (Solution inputParser parts) inp = do
   case parse inputParser "input.txt" inp of
     Left bundle -> putStr (errorBundlePretty bundle)
     Right ints -> do

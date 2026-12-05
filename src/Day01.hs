@@ -22,5 +22,5 @@ firstPart = product . topMost 3 (Down . snd) . countOccurrences
 secondPart :: [Int] -> Int
 secondPart = product . topMost 3 snd . countOccurrences
 
-solution :: Solution [Int] Int Int
-solution = Solution {inputParser = parseInput, parts = (firstPart, secondPart)}
+solution :: Solution
+solution = Solution parseInput (firstPart, secondPart)
