@@ -2,7 +2,6 @@ module Day06 where
 
 import Data.IntMap qualified as IM
 import Data.IntSet qualified as IS
-import Data.Set qualified as S
 
 import Common
 import Parser
@@ -10,9 +9,11 @@ import Parser
 type Graph = IntMap IntSet
 -- ^ Vertex Id to connected Vertex ids
 
+type Coors = (Int, Int)
+
 parseInput :: Parser Graph
 parseInput =
-  fromList
+  forgetDirectedness . fromList
     <$> many
       ( (,)
           <$> integer
@@ -60,13 +61,113 @@ computeDegrees g = go mempty
     | otherwise = go $ computeDegreesStep g m
 
 firstPart :: Graph -> (Int, Int)
-firstPart = findMaxPair . computeDegrees . forgetDirectedness
+firstPart = findMaxPair . computeDegrees
  where
   findMaxPair :: IntMap Int -> (Int, Int)
   findMaxPair = IM.foldrWithKey (\k v (x, y) -> if v > y then (k, v) else (x, y)) (0, 0)
+
+down :: Coors -> Coors
+down (x, y) = (x, y + 1)
+
+up :: Coors -> Coors
+up (x, y) = (x, y - 1)
+
+left :: Coors -> Coors
+left (x, y) = (x - 1, y)
+
+right :: Coors -> Coors
+right (x, y) = (x + 1, y)
+
+data Direction = CoorsDown | CoorsUp | CoorsLeft | CoorsRight deriving (Eq, Ord, Show)
+
+dirToFunc :: Direction -> (Coors -> Coors)
+dirToFunc CoorsDown = down
+dirToFunc CoorsUp = up
+dirToFunc CoorsLeft = left
+dirToFunc CoorsRight = right
+
+counterclockwise :: Direction -> Direction
+counterclockwise CoorsLeft = CoorsDown
+counterclockwise CoorsDown = CoorsRight
+counterclockwise CoorsRight = CoorsUp
+counterclockwise CoorsUp = CoorsLeft
+
+clockwise :: Direction -> Direction
+clockwise CoorsRight = CoorsDown
+clockwise CoorsDown = CoorsLeft
+clockwise CoorsLeft = CoorsUp
+clockwise CoorsUp = CoorsRight
+
+followTillDegree :: Graph -> Direction -> Int -> (Int, Int, Coors) -> (Int, Int, Coors)
+followTillDegree g dir desiredDegree (v, currentDegree, coors)
+  | currentDegree == desiredDegree = (v, currentDegree, coors)
+  | otherwise = followTillDegree g dir desiredDegree (nextVertex, nextDegree, nextCoors)
+ where
+  degrees = computeDegrees g
+  verticesAndDegrees :: [(Int, Int)]
+  verticesAndDegrees = sortOn (Down . snd) $ IS.foldr (\w ws -> (w, degrees IM.! w) : ws) [] (g IM.! v)
+  (nextVertex, nextDegree) = fromMaybe (v, currentDegree) $ viaNonEmpty head verticesAndDegrees
+  nextCoors = dirToFunc dir coors
+
+stayAtDegree ::
+  Graph ->
+  Int ->
+  Coors ->
+  Direction ->
+  (Direction -> Direction) ->
+  IntSet ->
+  [(Int, Int, Coors)] ->
+  [(Int, Int, Coors)]
+stayAtDegree g v c coorsDir orientation visited path
+  | null verticesAndDegrees = path
+  | otherwise =
+      stayAtDegree
+        g
+        nextVertex
+        nextC
+        nextCoorsDir
+        orientation
+        newVisited
+        ((nextVertex, nextDegree, nextC) : path)
+ where
+  degrees = computeDegrees g
+  currentDegree = degrees IM.! v
+  newVisited = IS.insert v visited
+  surroundingVertices = IS.foldr (\w ws -> (w, degrees IM.! w) : ws) [] (g IM.! v)
+  nextCoorsDir =
+    if isEdgeOfInnerDegreeSquare surroundingVertices then
+      orientation coorsDir
+    else
+      coorsDir
+  nextC = dirToFunc nextCoorsDir c
+  verticesAndDegrees :: [(Int, Int)]
+  verticesAndDegrees =
+    filter
+      (\(w, d) -> d == currentDegree && not (w `IS.member` newVisited))
+      surroundingVertices
+  (nextVertex, nextDegree) = fromMaybe (v, currentDegree) $ viaNonEmpty head verticesAndDegrees
+
+isEdgeOfInnerDegreeSquare :: [(Int, Int)] -> Bool
+isEdgeOfInnerDegreeSquare degrees = IS.size surroundingDegrees <= 2
+ where
+  surroundingDegrees :: IntSet
+  surroundingDegrees = fromList $ snd <$> degrees
+
+secondPart :: Graph -> [(Int, Int, Coors)]
+secondPart g =
+  stayAtDegree
+    g
+    deg11Vertex
+    deg11Coors
+    CoorsRight
+    clockwise
+    (fromList [162]) -- ignoring the wrong direction manually, trial-and-error
+    []
+ where
+  (deg11Vertex, _, deg11Coors) = followTillDegree g CoorsDown 11 (1, 4, (47, 30))
 
 solution :: Solution
 solution =
   Solution
     parseInput
-    (firstPart, firstPart)
+    (firstPart, secondPart)
