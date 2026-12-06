@@ -20,6 +20,7 @@ library
         Day03
         Day04
         Day05
+        Day06
         Parser
         Solvers
     other-modules:

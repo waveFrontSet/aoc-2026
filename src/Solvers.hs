@@ -6,6 +6,7 @@ import Day02 qualified
 import Day03 qualified
 import Day04 qualified
 import Day05 qualified
+import Day06 qualified
 
 solvers :: Map Int Solver
 solvers =
@@ -17,5 +18,6 @@ solvers =
             Day02.solution,
             Day03.solution,
             Day04.solution,
-            Day05.solution
+            Day05.solution,
+            Day06.solution
           ]
