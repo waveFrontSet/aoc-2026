@@ -11,6 +11,9 @@ module Parser (
   strictInteger,
   newline,
   digitChar,
+  between,
+  choice,
+  try,
 ) where
 
 import Text.Megaparsec
