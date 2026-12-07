@@ -15,8 +15,10 @@ module Parser (
   choice,
   try,
   sepBy,
+  nonSpaceText,
 ) where
 
+import Data.Char (isSpace)
 import Text.Megaparsec
 import Text.Megaparsec.Char qualified as C
 import Text.Megaparsec.Char.Lexer qualified as L
@@ -53,3 +55,7 @@ newline = C.newline $> ()
 
 digitChar :: Parser Char
 digitChar = C.digitChar
+
+nonSpaceText :: Parser Text
+nonSpaceText =
+  takeWhile1P (Just "non-whitespace character") (not . isSpace) <* whitespace

@@ -28,18 +28,6 @@ forgetDirectedness = IM.foldrWithKey upsert mempty
   insertReverse :: Int -> Int -> IntMap IntSet -> IntMap IntSet
   insertReverse v w = IM.insertWith IS.union w (IS.singleton v)
 
-degree :: Graph -> IntSet -> Int -> IntSet -> Int
-degree g visited v vs
-  | IS.size vs < 4 = 0
-  | otherwise =
-      1 + IS.findMin (IS.foldr computeAndInsert mempty (IS.difference vs visited))
- where
-  computeAndInsert :: Int -> IntSet -> IntSet
-  computeAndInsert w =
-    let newVisited = IS.insert v visited
-        ws = (g IM.! w)
-     in IS.insert $ degree g newVisited w ws
-
 computeDegreesStep :: Graph -> IntMap Int -> IntMap Int
 computeDegreesStep g m
   | null m = 0 <$ IM.filter (\s -> IS.size s < 4) g
@@ -85,12 +73,6 @@ dirToFunc CoorsDown = down
 dirToFunc CoorsUp = up
 dirToFunc CoorsLeft = left
 dirToFunc CoorsRight = right
-
-counterclockwise :: Direction -> Direction
-counterclockwise CoorsLeft = CoorsDown
-counterclockwise CoorsDown = CoorsRight
-counterclockwise CoorsRight = CoorsUp
-counterclockwise CoorsUp = CoorsLeft
 
 clockwise :: Direction -> Direction
 clockwise CoorsRight = CoorsDown
@@ -155,14 +137,16 @@ isEdgeOfInnerDegreeSquare degrees = IS.size surroundingDegrees <= 2
 
 secondPart :: Graph -> [(Int, Int, Coors)]
 secondPart g =
-  stayAtDegree
-    g
-    deg11Vertex
-    deg11Coors
-    CoorsRight
-    clockwise
-    (fromList [162]) -- ignoring the wrong direction manually, trial-and-error
-    []
+  filter
+    (\(v, _, __) -> v == 2026)
+    $ stayAtDegree
+      g
+      deg11Vertex
+      deg11Coors
+      CoorsRight
+      clockwise
+      (fromList [162]) -- ignoring the wrong direction manually, trial-and-error
+      []
  where
   (deg11Vertex, _, deg11Coors) = followTillDegree g CoorsDown 11 (1, 4, (47, 30))
 
