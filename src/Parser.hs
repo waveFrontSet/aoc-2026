@@ -16,11 +16,14 @@ module Parser (
   try,
   sepBy,
   nonSpaceText,
+  manyTill,
+  C.charLiteral,
 ) where
 
 import Data.Char (isSpace)
 import Text.Megaparsec
 import Text.Megaparsec.Char qualified as C
+import Text.Megaparsec.Char.Lexer qualified as C
 import Text.Megaparsec.Char.Lexer qualified as L
 
 type Parser = Parsec Void Text
