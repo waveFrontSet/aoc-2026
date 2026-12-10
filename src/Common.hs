@@ -13,3 +13,17 @@ runSolver (Solution inputParser parts) inp = do
     Right ints -> do
       print $ fst parts ints
       print $ snd parts ints
+
+type Coors = (Int, Int)
+
+down :: Coors -> Coors
+down (x, y) = (x, y + 1)
+
+up :: Coors -> Coors
+up (x, y) = (x, y - 1)
+
+left :: Coors -> Coors
+left (x, y) = (x - 1, y)
+
+right :: Coors -> Coors
+right (x, y) = (x + 1, y)

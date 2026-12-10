@@ -6,8 +6,6 @@ import Data.Set qualified as S
 import Common
 import Parser
 
-type Coors = (Int, Int)
-
 data ResolvedPointReference
   = Resolved Coors
   | RelativeTo ResolvedPointReference Coors

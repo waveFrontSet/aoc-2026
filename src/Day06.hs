@@ -9,8 +9,6 @@ import Parser
 type Graph = IntMap IntSet
 -- ^ Vertex Id to connected Vertex ids
 
-type Coors = (Int, Int)
-
 parseInput :: Parser Graph
 parseInput =
   forgetDirectedness . fromList
@@ -53,18 +51,6 @@ firstPart = findMaxPair . computeDegrees
  where
   findMaxPair :: IntMap Int -> (Int, Int)
   findMaxPair = IM.foldrWithKey (\k v (x, y) -> if v > y then (k, v) else (x, y)) (0, 0)
-
-down :: Coors -> Coors
-down (x, y) = (x, y + 1)
-
-up :: Coors -> Coors
-up (x, y) = (x, y - 1)
-
-left :: Coors -> Coors
-left (x, y) = (x - 1, y)
-
-right :: Coors -> Coors
-right (x, y) = (x + 1, y)
 
 data Direction = CoorsDown | CoorsUp | CoorsLeft | CoorsRight deriving (Eq, Ord, Show)
 
