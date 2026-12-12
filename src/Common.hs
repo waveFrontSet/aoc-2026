@@ -27,3 +27,9 @@ left (x, y) = (x - 1, y)
 
 right :: Coors -> Coors
 right (x, y) = (x + 1, y)
+
+toCoorsList :: [[a]] -> [(Coors, a)]
+toCoorsList xs = concatMap foldWith $ zip [0 ..] xs
+ where
+  foldWith :: (Int, [a]) -> [(Coors, a)]
+  foldWith (i, ys) = zipWith (\j y -> ((j, i), y)) [0 ..] ys

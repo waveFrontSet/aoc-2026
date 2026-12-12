@@ -73,14 +73,6 @@ connects (Neighbor dir tile) = opposing dir `S.member` connectsTo tile
 parseInput :: Parser Mainboard
 parseInput = fromList . toCoorsList <$> many (many tile <* newline)
  where
-  toCoorsList :: [[a]] -> [(Coors, a)]
-  toCoorsList xs =
-    foldr
-      (\(i, ys) zs -> foldWith i ys ++ zs)
-      []
-      (zip [0 ..] xs)
-  foldWith :: Int -> [a] -> [(Coors, a)]
-  foldWith i ys = foldr (\(j, y) zs -> ((j, i), y) : zs) [] (zip [0 ..] ys)
   tile =
     strictSymbol "."
       $> Damaged
