@@ -4,73 +4,75 @@ cabal-version: 2.0
 --
 -- see: https://github.com/sol/hpack
 
-name:               aoc2026
-version:            0.1.0
-license:            MIT
-license-file:       LICENSE
-author:             Paul Grillenberger
-maintainer:         grillenbergerpaul@gmail.com
-build-type:         Simple
+name:          aoc2026
+version:       0.1.0
+license:       MIT
+license-file:  LICENSE
+author:        Paul Grillenberger
+maintainer:    grillenbergerpaul@gmail.com
+build-type:    Simple
 
 library
-    exposed-modules:
-        Common
-        Day01
-        Day02
-        Day03
-        Day04
-        Day05
-        Day06
-        Day07
-        Day08
-        Day09
-        Day10
-        Parser
-        Solvers
-    other-modules:
-        Paths_aoc2026
-    autogen-modules:
-        Paths_aoc2026
-    build-depends:
-        base <5,
-        containers,
-        megaparsec,
-        mtl,
-        parser-combinators,
-        relude,
-        split,
-        text
-    mixins:
-        base hiding (Prelude),
-        relude (Relude as Prelude),
-        relude 
-    hs-source-dirs:
-        src
-    default-extensions:
-        OverloadedStrings
-    ghc-options: -Wall -O2
-    default-language: GHC2024
+  exposed-modules:
+      Common
+      Day01
+      Day02
+      Day03
+      Day04
+      Day05
+      Day06
+      Day07
+      Day08
+      Day09
+      Day10
+      Day11
+      Day12
+      Parser
+      Solvers
+  other-modules:
+      Paths_aoc2026
+  autogen-modules:
+      Paths_aoc2026
+  build-depends:
+      base <5
+    , containers
+    , megaparsec
+    , mtl
+    , parser-combinators
+    , relude
+    , split
+    , text
+  mixins:
+      base hiding (Prelude)
+    , relude (Relude as Prelude)
+    , relude 
+  hs-source-dirs:
+      src
+  default-extensions:
+      OverloadedStrings
+  ghc-options: -Wall -O2
+  default-language: GHC2024
 
 executable aoc2026
-    main-is: Main.hs
-    other-modules:
-        Paths_aoc2026
-    autogen-modules:
-        Paths_aoc2026
-    build-depends:
-        aoc2026,
-        base <5,
-        containers,
-        optparse-applicative,
-        relude,
-        text
-    mixins:
-        base hiding (Prelude),
-        relude (Relude as Prelude),
-        relude 
-    hs-source-dirs:
-        app
-    default-extensions:
-        OverloadedStrings
-    ghc-options: -Wall -O2 -threaded -rtsopts -with-rtsopts=-N
-    default-language: GHC2024
+  main-is: Main.hs
+  other-modules:
+      Paths_aoc2026
+  autogen-modules:
+      Paths_aoc2026
+  build-depends:
+      aoc2026
+    , base <5
+    , containers
+    , optparse-applicative
+    , relude
+    , text
+  mixins:
+      base hiding (Prelude)
+    , relude (Relude as Prelude)
+    , relude 
+  hs-source-dirs:
+      app
+  default-extensions:
+      OverloadedStrings
+  ghc-options: -Wall -O2 -threaded -rtsopts -with-rtsopts=-N
+  default-language: GHC2024

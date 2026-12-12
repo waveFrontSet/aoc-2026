@@ -18,14 +18,15 @@ module Parser (
   sepBy1,
   nonSpaceText,
   manyTill,
-  C.charLiteral,
+  L.charLiteral,
   eof,
+  fullInteger,
+  fullIntegerWithSign,
 ) where
 
 import Data.Char (isSpace)
 import Text.Megaparsec
 import Text.Megaparsec.Char qualified as C
-import Text.Megaparsec.Char.Lexer qualified as C
 import Text.Megaparsec.Char.Lexer qualified as L
 
 type Parser = Parsec Void Text
@@ -54,6 +55,12 @@ integer = lexeme L.decimal
 
 strictInteger :: Parser Int
 strictInteger = L.decimal
+
+fullInteger :: Parser Integer
+fullInteger = lexeme L.decimal
+
+fullIntegerWithSign :: Parser Integer
+fullIntegerWithSign = L.signed sc fullInteger
 
 newline :: Parser ()
 newline = C.newline $> ()
